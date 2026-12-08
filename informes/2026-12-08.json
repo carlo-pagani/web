@@ -70,13 +70,13 @@
   {
    "url": "https://carlo-pagani.com/aprende/bitcoin/",
    "dispositivo": "mobile",
-   "rendimiento": 96,
+   "rendimiento": 97,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.3,
-   "cls": 0,
-   "tbt_ms": 0
+   "lcp_s": 2.38,
+   "cls": 0.001,
+   "tbt_ms": 14
   },
   {
    "url": "https://carlo-pagani.com/aprende/",
@@ -85,75 +85,75 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 0.49,
+   "lcp_s": 0.57,
    "cls": 0.001,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/aprende/jubilacion/",
    "dispositivo": "mobile",
-   "rendimiento": 99,
+   "rendimiento": 98,
    "accesibilidad": 98,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 1.95,
-   "cls": 0.004,
-   "tbt_ms": 2
+   "lcp_s": 2.17,
+   "cls": 0,
+   "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/aprende/",
    "dispositivo": "mobile",
-   "rendimiento": 100,
+   "rendimiento": 98,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 1.36,
-   "cls": 0.02,
-   "tbt_ms": 8
-  },
-  {
-   "url": "https://carlo-pagani.com/consulta-express/",
-   "dispositivo": "desktop",
-   "rendimiento": 100,
-   "accesibilidad": 100,
-   "buenas_practicas": 96,
-   "seo": 100,
-   "lcp_s": 0.63,
-   "cls": 0.045,
+   "lcp_s": 1.89,
+   "cls": 0,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/consulta-express/",
-   "dispositivo": "mobile",
-   "rendimiento": 97,
-   "accesibilidad": 100,
-   "buenas_practicas": 96,
-   "seo": 100,
-   "lcp_s": 2.47,
-   "cls": 0.0,
-   "tbt_ms": 4
-  },
-  {
-   "url": "https://carlo-pagani.com/",
    "dispositivo": "desktop",
    "rendimiento": 100,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
    "lcp_s": 0.61,
+   "cls": 0.03,
+   "tbt_ms": 0
+  },
+  {
+   "url": "https://carlo-pagani.com/consulta-express/",
+   "dispositivo": "mobile",
+   "rendimiento": 96,
+   "accesibilidad": 100,
+   "buenas_practicas": 96,
+   "seo": 100,
+   "lcp_s": 2.48,
+   "cls": 0.0,
+   "tbt_ms": 0
+  },
+  {
+   "url": "https://carlo-pagani.com/",
+   "dispositivo": "desktop",
+   "rendimiento": 100,
+   "accesibilidad": 100,
+   "buenas_practicas": 96,
+   "seo": 100,
+   "lcp_s": 0.54,
    "cls": 0.036,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/",
    "dispositivo": "mobile",
-   "rendimiento": 72,
+   "rendimiento": 68,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.93,
+   "lcp_s": 3.25,
    "cls": 0,
-   "tbt_ms": 1072
+   "tbt_ms": 1234
   }
  ],
  "google": {
