@@ -70,12 +70,12 @@
   {
    "url": "https://carlo-pagani.com/aprende/bitcoin/",
    "dispositivo": "mobile",
-   "rendimiento": 97,
+   "rendimiento": 96,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.29,
-   "cls": 0.001,
+   "lcp_s": 2.3,
+   "cls": 0,
    "tbt_ms": 0
   },
   {
@@ -85,20 +85,20 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 0.55,
+   "lcp_s": 0.49,
    "cls": 0.001,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/aprende/jubilacion/",
    "dispositivo": "mobile",
-   "rendimiento": 98,
+   "rendimiento": 99,
    "accesibilidad": 98,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.14,
+   "lcp_s": 1.95,
    "cls": 0.004,
-   "tbt_ms": 0
+   "tbt_ms": 2
   },
   {
    "url": "https://carlo-pagani.com/aprende/",
@@ -107,9 +107,9 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 1.54,
+   "lcp_s": 1.36,
    "cls": 0.02,
-   "tbt_ms": 24
+   "tbt_ms": 8
   },
   {
    "url": "https://carlo-pagani.com/consulta-express/",
@@ -118,20 +118,20 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 0.54,
-   "cls": 0.03,
+   "lcp_s": 0.63,
+   "cls": 0.045,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/consulta-express/",
    "dispositivo": "mobile",
-   "rendimiento": 96,
+   "rendimiento": 97,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.48,
+   "lcp_s": 2.47,
    "cls": 0.0,
-   "tbt_ms": 0
+   "tbt_ms": 4
   },
   {
    "url": "https://carlo-pagani.com/",
@@ -140,20 +140,20 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 0.57,
-   "cls": 0.031,
+   "lcp_s": 0.61,
+   "cls": 0.036,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/",
    "dispositivo": "mobile",
-   "rendimiento": 60,
+   "rendimiento": 72,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 3.67,
+   "lcp_s": 2.93,
    "cls": 0,
-   "tbt_ms": 2316
+   "tbt_ms": 1072
   }
  ],
  "google": {
