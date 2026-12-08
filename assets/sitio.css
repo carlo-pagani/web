@@ -709,3 +709,8 @@ a.chip, a.chip:hover { text-decoration: none; }
 /* Avisos legales junto a los formularios */
 .mc-nota a, .c-priv a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .c-priv { font-size: var(--t-s); opacity: .85; margin: .75rem 0 0; }
+
+/* Rendimiento (portada): mientras la página carga, el navegador no dibuja las secciones de más abajo hasta que se acercan
+   a la pantalla; se ven igual. Al primer toque, tecla o rueda, o si se llega con un enlace a una sección, se dibuja todo,
+   para que los saltos del menú caigan siempre en su lugar exacto. */
+html:not(.cv-todo) main.portada > section, html:not(.cv-todo) .portada-pie > section, html:not(.cv-todo) .portada-pie > footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }

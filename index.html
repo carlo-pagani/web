@@ -195,9 +195,13 @@
  ]
 }
 </script>
+<script>(function () { var r = document.documentElement, t = ['pointerdown', 'touchstart', 'keydown', 'wheel'], n = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  function todo() { if (r.classList.contains('cv-todo')) return; r.classList.add('cv-todo'); t.forEach(function (e) { removeEventListener(e, todo, true); }); document.dispatchEvent(new Event('cv-todo')); }
+  if (location.hash || (n && n.type !== 'navigate')) todo(); else t.forEach(function (e) { addEventListener(e, todo, { capture: true, passive: true }); }); })();</script>
 <link rel="stylesheet" href="/assets/fuentes.css?v=2">
-<link rel="stylesheet" href="/assets/sitio.css?v=31">
-<link rel="stylesheet" href="/assets/organizo.css?v=2">
+<link rel="stylesheet" href="/assets/sitio.css?v=32">
+<link rel="stylesheet" href="/assets/organizo.css?v=2" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/organizo.css?v=2"></noscript>
 </head>
 <body>
 
@@ -259,7 +263,7 @@
 
 </div>
 
-<main>
+<main class="portada">
   <section class="block" id="metas" data-pest="¿Quieres que revise tu meta con tus números reales? Te respondo por escrito.">
     <div class="wrap">
       <div class="head">
@@ -679,7 +683,7 @@
   </section>
 </main>
 
-<div class="navy">
+<div class="navy portada-pie">
   <section class="contact" id="contacto" data-pest="¿Prefieres empezar por algo concreto? La Consulta Express resuelve una duda puntual, por escrito.">
     <div class="wrap">
       <div class="contact-intro">
@@ -760,7 +764,7 @@
     <a class="pest-op" href="/#masterclass"><b>Masterclass · 12 de diciembre</b><span>Finanzas personales, en línea · $15, IVA incluido</span><em>Masterclass · $15</em><i aria-hidden="true">→</i></a>
   </div>
 </aside>
-<script src="/assets/sitio.js?v=46"></script>
+<script src="/assets/sitio.js?v=47"></script>
 <script src="/assets/pestana.js?v=8"></script>
 <script src="/assets/organizo.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "828e6075f2b24ab8b2daf33f7b85c2f4"}'></script><!-- End Cloudflare Web Analytics -->
