@@ -36,6 +36,29 @@
   var fmtFecha = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short' });
   var fmtFechaLarga = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' });
 
+  // Rendimiento: un gráfico de más abajo se dibuja recién cuando su sección se acerca a la pantalla
+  // (en el teléfono, dibujarlo al cargar retrasaba la respuesta de la portada). Después se redibuja al instante.
+  // Si la persona ya tocó la página o llegó con un enlace a una sección, se dibuja de inmediato, para que los saltos
+  // del menú no se corran cuando el gráfico aparece.
+  var visto = {}, pendiente = {};
+  // Solo en la portada: en las demás páginas los gráficos se dibujan al cargar, como siempre.
+  function todoVisible() { return !document.querySelector('main.portada') || document.documentElement.classList.contains('cv-todo'); }
+  document.addEventListener('cv-todo', function () {
+    Object.keys(pendiente).forEach(function (id) { var f = pendiente[id]; if (f) { pendiente[id] = null; visto[id] = true; f(); } });
+  });
+  function alVerse(id, fn) {
+    var n = document.getElementById(id), sec = n && (n.closest ? n.closest('section') : null) || n;
+    if (!sec || visto[id] || todoVisible() || !('IntersectionObserver' in window)) { visto[id] = true; return fn(); }
+    var primera = !(id in pendiente);
+    pendiente[id] = fn;
+    if (!primera) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect(); visto[id] = true;
+      var f = pendiente[id]; pendiente[id] = null; if (f) f();
+    }, { rootMargin: '800px 0px' });
+    io.observe(sec);
+  }
   function el(name, attrs, parent) {
     var n = document.createElementNS(NS, name);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -112,7 +135,7 @@
       document.getElementById('res-valor').textContent = fmt0.format(capital);
       document.getElementById('res-detalle').textContent = reparto;
     }
-    drawMeta(serie, infl);
+    alVerse('meta-chart', function () { drawMeta(serie, infl); });
   }
 
   function drawMeta(serie, infl) {
@@ -205,7 +228,7 @@
     });
     hit.addEventListener('mouseleave', function () { cross.setAttribute('opacity', 0); hideTip(box); });
   }
-  drawDalio();
+  alVerse('dalio-chart', drawDalio);
 
   /* ---------- S&P 500 frente a otros activos, 2004–2023 ---------- */
   var SP = [
@@ -221,7 +244,7 @@
     });
   })();
 
-  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { calcMeta(); drawDalio(); }, 150); });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { calcMeta(); alVerse('dalio-chart', drawDalio); }, 150); });
 
   /* ---------- Noticias y videos (los actualiza una acción programada) ---------- */
   fetch('/data/noticias.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
@@ -1461,7 +1484,14 @@
     // guardada), todo lo que ya está a la vista o quedó arriba aparece igual; y ante cualquier error, se muestra todo.
     var revisar = function () {
       var h = window.innerHeight;
-      objetivos.forEach(function (n) { if (!n.classList.contains('in') && n.getBoundingClientRect().top < h) { n.classList.add('in'); io.unobserve(n); } });
+      // Mide primero la sección: si todavía está más abajo de la pantalla, no hace falta medir lo que tiene dentro
+      // (medirlo obligaba al teléfono a dibujar toda la página de golpe).
+      objetivos.forEach(function (n) {
+        if (n.classList.contains('in')) return;
+        var sec = n.closest ? n.closest('section') : null;
+        if (sec && sec.getBoundingClientRect().top >= h) return;
+        if (n.getBoundingClientRect().top < h) { n.classList.add('in'); io.unobserve(n); }
+      });
     };
     var espera = null;
     window.addEventListener('scroll', function () { if (!espera) espera = setTimeout(function () { espera = null; revisar(); }, 400); }, { passive: true });
