@@ -70,11 +70,11 @@
   {
    "url": "https://carlo-pagani.com/aprende/bitcoin/",
    "dispositivo": "mobile",
-   "rendimiento": 98,
+   "rendimiento": 99,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.35,
+   "lcp_s": 2.0,
    "cls": 0.001,
    "tbt_ms": 0
   },
@@ -85,31 +85,31 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 0.49,
+   "lcp_s": 0.55,
    "cls": 0.001,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/aprende/jubilacion/",
    "dispositivo": "mobile",
-   "rendimiento": 99,
+   "rendimiento": 98,
    "accesibilidad": 98,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 1.97,
+   "lcp_s": 2.21,
    "cls": 0.004,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/aprende/",
    "dispositivo": "mobile",
-   "rendimiento": 99,
+   "rendimiento": 97,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 1.7,
+   "lcp_s": 2.11,
    "cls": 0.019,
-   "tbt_ms": 22
+   "tbt_ms": 24
   },
   {
    "url": "https://carlo-pagani.com/consulta-express/",
@@ -118,18 +118,18 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 0.59,
-   "cls": 0.029,
+   "lcp_s": 0.61,
+   "cls": 0.032,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/consulta-express/",
    "dispositivo": "mobile",
-   "rendimiento": 97,
+   "rendimiento": 98,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.44,
+   "lcp_s": 2.45,
    "cls": 0.0,
    "tbt_ms": 0
   },
@@ -140,20 +140,20 @@
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 0.58,
-   "cls": 0.035,
+   "lcp_s": 0.54,
+   "cls": 0.031,
    "tbt_ms": 0
   },
   {
    "url": "https://carlo-pagani.com/",
    "dispositivo": "mobile",
-   "rendimiento": 95,
+   "rendimiento": 68,
    "accesibilidad": 100,
    "buenas_practicas": 96,
    "seo": 100,
-   "lcp_s": 2.61,
+   "lcp_s": 3.16,
    "cls": 0,
-   "tbt_ms": 99
+   "tbt_ms": 1382
   }
  ],
  "google": {
