@@ -30,11 +30,14 @@
   })();
   var NS = 'http://www.w3.org/2000/svg';
   var CANAL = 'https://www.youtube.com/channel/UCgNAS6dyYXn8vcLnmSci03A';
-  var fmt0 = new Intl.NumberFormat('es-EC', { maximumFractionDigits: 0 });
-  var fmtC = new Intl.NumberFormat('es', { notation: 'compact', maximumFractionDigits: 1 });
-  var fmt1 = new Intl.NumberFormat('es-EC', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-  var fmtFecha = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short' });
-  var fmtFechaLarga = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' });
+  // Rendimiento (dic 2026): cada formato de cifras y fechas se crea la primera vez que se usa. Crear el primero
+  // carga los datos del idioma y le costaba al teléfono una pausa al abrir la portada, aunque las cifras estén más abajo.
+  function formato(crear) { var f = null; return { format: function (v) { return (f || (f = crear())).format(v); } }; }
+  var fmt0 = formato(function () { return new Intl.NumberFormat('es-EC', { maximumFractionDigits: 0 }); });
+  var fmtC = formato(function () { return new Intl.NumberFormat('es', { notation: 'compact', maximumFractionDigits: 1 }); });
+  var fmt1 = formato(function () { return new Intl.NumberFormat('es-EC', { maximumFractionDigits: 1, minimumFractionDigits: 1 }); });
+  var fmtFecha = formato(function () { return new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short' }); });
+  var fmtFechaLarga = formato(function () { return new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' }); });
 
   // Rendimiento: un gráfico de más abajo se dibuja recién cuando su sección se acerca a la pantalla
   // (en el teléfono, dibujarlo al cargar retrasaba la respuesta de la portada). Después se redibuja al instante.
@@ -56,7 +59,7 @@
       if (!es.some(function (e) { return e.isIntersecting; })) return;
       io.disconnect(); visto[id] = true;
       var f = pendiente[id]; pendiente[id] = null; if (f) f();
-    }, { rootMargin: '800px 0px' });
+    }, { rootMargin: '400px 0px' });
     io.observe(sec);
   }
   function el(name, attrs, parent) {
@@ -191,7 +194,8 @@
     if (v) { a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id); a.textContent = 'Te lo explico en video: «' + v.titulo + '» →'; }
   }
   document.getElementById('objetivo').addEventListener('change', videoMeta);
-  setObjetivo(false); calcMeta();
+  // El primer cálculo de la meta se hace cuando la sección se acerca a la pantalla (como los gráficos).
+  setObjetivo(false); alVerse('res-valor', calcMeta);
 
   /* ---------- Dalio: riesgo vs número de activos ---------- */
   function drawDalio() {
@@ -235,14 +239,14 @@
     ['S&P 500', 62540, 9.60, true], ['Oro', 49795, 8.36], ['Bonos corporativos Baa', 30160, 5.67],
     ['Vivienda en EE. UU.', 22410, 4.12], ['Bonos del Tesoro a 10 años', 17558, 2.85], ['Letras del Tesoro a 3 meses', 13209, 1.40]
   ];
-  (function () {
+  alVerse('sp-chart', function () {
     var c = document.getElementById('sp-chart'), tb = document.querySelector('#sp-table tbody'), max = 90000;
     SP.forEach(function (d) {
       var w = d[1] / max * 100;
       c.insertAdjacentHTML('beforeend', '<div class="hbar' + (d[3] ? ' hi' : '') + '"><span class="name">' + d[0] + '</span><span class="track"><span class="fill" style="width:' + w + '%"></span><span class="val" style="left:' + w + '%">' + fmt0.format(d[1]) + '</span></span></div>');
       tb.insertAdjacentHTML('beforeend', '<tr><td>' + d[0] + '</td><td>' + fmt0.format(d[1]) + '</td><td>' + fmt1.format(d[2]) + ' %</td></tr>');
     });
-  })();
+  });
 
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { calcMeta(); alVerse('dalio-chart', drawDalio); }, 150); });
 
@@ -251,11 +255,14 @@
     var list = document.getElementById('news-list');
     if (!data || !data.items || !data.items.length) { list.innerHTML = '<li class="news-empty">Los titulares aparecerán aquí en la próxima actualización.</li>'; return; }
     var items = data.items.slice(0, 5);
-    list.innerHTML = items.map(function (n) {
-      var f = n.fecha ? fmtFecha.format(new Date(n.fecha)) : '';
-      return '<li><span class="meta">' + (n.region ? '<b class="region">' + esc(n.region) + '</b>' : '') + esc([f, n.fuente].filter(Boolean).join(' · ')) + '</span><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.titulo) + '</a></li>';
-    }).join('');
-    if (data.actualizado) document.getElementById('news-updated').textContent = 'Actualizado el ' + fmtFechaLarga.format(new Date(data.actualizado)) + '. Las noticias pertenecen a sus fuentes.';
+    // La lista de titulares (más abajo, con fechas) se arma al acercarse; el carrete de arriba sale de inmediato.
+    alVerse('news-list', function () {
+      list.innerHTML = items.map(function (n) {
+        var f = n.fecha ? fmtFecha.format(new Date(n.fecha)) : '';
+        return '<li><span class="meta">' + (n.region ? '<b class="region">' + esc(n.region) + '</b>' : '') + esc([f, n.fuente].filter(Boolean).join(' · ')) + '</span><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.titulo) + '</a></li>';
+      }).join('');
+      if (data.actualizado) document.getElementById('news-updated').textContent = 'Actualizado el ' + fmtFechaLarga.format(new Date(data.actualizado)) + '. Las noticias pertenecen a sus fuentes.';
+    });
     carrete(items);
   }).catch(function () {});
 
